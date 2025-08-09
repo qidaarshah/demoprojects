@@ -1,0 +1,97 @@
+BROKEN IMAGES PAGE TEST - CYPRESS EXPLANATION
+
+This Cypress test script tests the "Broken Images" page at:
+https://the-internet.herokuapp.com/broken_images
+
+The test suite performs four checks:
+
+-The page heading is correct.
+
+-Each image is tested to see if it's broken or loaded.
+
+-The total number of images is checked.
+
+-The footer link is verified.
+
+---------------------------------------
+
+describe('Broken Images Page Tests', function() { ... })
+-This block defines the entire group of tests related to the page.
+
+beforeEach(function() { ... })
+-This block runs before every test.
+
+-cy.visit() opens the target page.
+
+-cy.url().should('include', '/broken_images') confirms the correct URL.
+
+-cy.log() writes custom logs to the Cypress test runner.
+
+it('should display the correct heading', function() { ... })
+-This test verifies that the page heading is correct.
+
+-cy.get('h3') selects the heading element.
+
+- .should('be.visible') checks visibility.
+
+- .and('have.text', 'Broken Images') ensures the text is correct.
+
+- .then() logs the heading found.
+
+---------------------------------------
+
+it('should check specific images for their broken or loaded state', function() { ... })
+- This test loops over all images and checks if they are loaded or broken.
+
+- cy.get('img') collects all <img> elements.
+
+- .each((index, img) => { ... }) loops over them.
+
+Inside the loop:
+
+img.naturalWidth is used.
+
+If it's 0, the image is broken.
+
+If it's greater than 0, the image is loaded.
+
+Expected behavior:
+
+Image 1 should be loaded.
+
+Images 2 and 3 should be broken.
+
+Image 4 should be loaded.
+
+---------------------------------------
+
+it('should verify the number of images on the page', function() { ... })
+- This test counts the number of images.
+
+cy.get('img') is used to find all images.
+
+- Expectation is that there should be exactly 4 images.
+
+---------------------------------------
+
+it('should check for the "Powered by Elemental Selenium" link', function() { ... })
+This test checks the footer link.
+
+Selector used: div.large-4.columns.large-centered a
+
+It checks that:
+
+The link is visible.
+
+The link text is "Elemental Selenium".
+
+The link href is "http://elementalselenium.com/".
+
+---------------------------------------
+
+SUMMARY:
+
+Test 1: Page heading is correct.
+Test 2: Image states (broken or loaded) are validated.
+Test 3: The number of images is confirmed to be 4.
+Test 4: The footer link is checked for visibility, text, and href.

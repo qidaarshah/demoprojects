@@ -1,0 +1,56 @@
+
+🧪 Test Suite: describe('Challenging DOM Page Tests', ...)
+This is a Cypress test suite focused on validating functionality on the Challenging DOM page at:
+https://the-internet.herokuapp.com/challenging_dom
+
+✅ beforeEach Hook
+This block runs before each individual test. It:
+- Logs that a new test is starting.
+- Navigates to the target page using cy.visit(...).
+- Verifies that the correct URL is loaded using cy.url().should('eq', ...).
+
+Note: Syntax errors in cy.log(...) messages using ${...} should be enclosed in backticks (`), not regular quotes.
+
+🧾 Test 1: Verify Heading
+it('should display the correct heading', ...)
+- Checks that the page heading (<h3>) is:
+  - Visible
+  - Contains the text "Challenging DOM"
+- Logs the actual text found in the heading.
+
+🔘 Test 2: Click Dynamic Buttons
+it('should click all dynamic "buttons" (anchor tags) sequentially', ...)
+- Locates and clicks all three top buttons with class .button.
+- These are technically <a> elements styled as buttons and have dynamic IDs or text.
+- Cypress re-queries each button before clicking to avoid referencing stale DOM elements.
+
+📊 Test 3: Table Header Verification
+it('should verify the table headers', ...)
+- Selects all <th> elements inside the table <thead>.
+- Asserts:
+  - There are 7 columns
+  - Text matches expected labels: ['Lorem', 'Ipsum', 'Dolor', 'Sit', 'Amet', 'Diceret', 'Action']
+- Logs each column heading after validating.
+
+✏️ Test 4: Edit/Delete Link Interaction
+it('should interact with the first "edit" and "delete" links in the table', ...)
+- Locates the first "edit" and "delete" links within the table.
+- Clicks each link and logs the action.
+- Could be extended with assertions for post-click behavior.
+
+🖼️ Test 5: Canvas Element Check
+it('should verify the presence of the canvas element', ...)
+- Checks that a <canvas> is present and visible.
+- Logs its dimensions using jQuery-style width and height access.
+- Note: Reading or verifying canvas content is not possible with Cypress alone.
+
+🔗 Test 6: Footer Link Check
+it('should check for the "Powered by Elemental Selenium" link', ...)
+- Finds the link in the footer.
+- Asserts that it:
+  - Is visible
+  - Has correct text
+  - Has correct href to http://elementalselenium.com/
+- Logs confirmation.
+
+
